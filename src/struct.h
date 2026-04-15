@@ -1,0 +1,51 @@
+/*
+** EPITECH PROJECT, 2026
+** struct lib
+** File description:
+** THe goal
+*/
+
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <sys/stat.h>
+#include <crypt.h>
+#include <sys/wait.h>
+#include <string.h>
+#include <fcntl.h>
+
+#ifndef STRUCT
+    #define STRUCT
+    #define NO_PATH 125
+
+typedef struct env {
+    char *env;
+    struct env *next;
+}env_t;
+
+typedef struct shell {
+    env_t *env_lc;
+    char **env;
+    int return_value;
+    int exit;
+    int fd;
+    char *last_path;
+    int check;
+    int std_in_out[2];
+    char ***all_command;
+    char **list_sep;
+    pid_t pid;
+}shell_t;
+
+typedef struct function {
+    char *cmd;
+    shell_t *(*exec_cmd)(char **tab, shell_t *shell);
+}function_t;
+
+typedef struct token {
+    char *token;
+    int (*exec_token)(char *token, shell_t **shell);
+}token_t;
+
+shell_t *token_tree_cmd(char *cm, shell_t *shell);
+#endif
