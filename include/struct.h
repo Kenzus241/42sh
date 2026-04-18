@@ -13,6 +13,7 @@
 #include <sys/wait.h>
 #include <string.h>
 #include <fcntl.h>
+#include <time.h>
 
 #ifndef STRUCT
     #define STRUCT
@@ -23,6 +24,13 @@ typedef struct env {
     struct env *next;
 }env_t;
 
+typedef struct history_s {
+    int id;
+    char *time_str;
+    char *command;
+    struct history_s *next;
+    struct history_s *prev;
+} history_t;
 typedef struct shell {
     env_t *env_lc;
     char **env;
@@ -35,7 +43,13 @@ typedef struct shell {
     char ***all_command;
     char **list_sep;
     pid_t pid;
+    history_t *history;
 }shell_t;
+
+typedef struct function {
+    char *cmd;
+    shell_t *(*exec_cmd)(char **tab, shell_t *shell);
+}function_t;
 
 typedef struct token {
     char *token;
