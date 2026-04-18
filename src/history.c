@@ -8,6 +8,8 @@
 #include "struct.h"
 #include "my.h"
 #include <time.h>
+#include <fcntl.h>
+#include "libsrc.h"
 
 static char *get_current_time(void)
 {
@@ -47,6 +49,43 @@ history_t *add_to_history(history_t *history, char *command)
     new_node->prev = temp;
     temp->next = new_node;
     return history;
+}
+
+void load_history(shell_t *shell)
+{
+    FILE *file = fopen(".history", "r");
+    char *line = NULL;
+    size_t len = 0;
+    ssize_t read = 0;
+
+    if (!file)
+        return;
+    read = getline(&line, &len, file);
+    while (read != -1) {
+        if (read > 0 && line[read - 1] == '\n')
+            line[read - 1] = '\0';
+        if (no_command(line) == 1)
+            shell->history = add_to_history(shell->history, line);
+        read = getline(&line, &len, file);
+    }
+    if (line)
+        free(line);
+    fclose(file);
+}
+
+void save_history(shell_t *shell)
+{
+    int fd = open(".history", O_CREAT | O_WRONLY | O_TRUNC, 0644);
+    history_t *tmp = shell->history;
+
+    if (fd == -1)
+        return;
+    while (tmp != NULL) {
+        write(fd, tmp->command, my_strlen(tmp->command));
+        write(fd, "\n", 1);
+        tmp = tmp->next;
+    }
+    close(fd);
 }
 
 shell_t *my_built_in_history(char **tab, shell_t *shell)
