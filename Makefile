@@ -38,11 +38,11 @@ $(NAME): $(OBJ)
 	$(CC) $(SRC) -o $(NAME) $(CFLAGS) $(LDFLAGS) $(LDLIB)
 
 clean:
-	rm $(OBJ)
+	rm -f $(OBJ)
 	make -C lib/my clean
 
 fclean: clean
-	rm $(NAME)
+	rm -f $(NAME)
 	make -C lib/my fclean
 
 re:	fclean all
