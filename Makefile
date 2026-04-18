@@ -17,6 +17,7 @@ SRC = main.c	\
 	src/path_handling.c	\
 	src/sep_command.c	\
 	src/error_printf.c	\
+	src/history.c
 
 CC = epiclang
 
