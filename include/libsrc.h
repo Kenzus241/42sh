@@ -61,9 +61,16 @@ int exec_stdin(char *token, shell_t **shell);
 
 int output_in_file(char *filepath, int is_double);
 
+int no_command(char *command);
+
 shell_t *found_path(char **tab, shell_t *shell);
 
 char **sep_command_in_tab(char *cm, char *sep);
 
 int error_printf(const char *format, ...);
+
+history_t *add_to_history(history_t *history, char *command);
+
+shell_t *my_built_in_history(char **tab, shell_t *shell);
+
 #endif
