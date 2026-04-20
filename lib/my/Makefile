@@ -12,6 +12,7 @@ SRC = my_getnbr.c     \
 		my_put_nbr.c    \
 		my_putstr.c     \
 		my_strcmp.c     \
+		my_strncmp.c     \
 		my_strcpy.c     \
 		my_strlen.c     \
 		is_same.c	\

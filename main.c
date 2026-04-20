@@ -9,7 +9,7 @@
 #include "include/libsrc.h"
 #include "include/struct.h"
 
-shell_t *check_command_return(shell_t *shell, char *line)
+shell_t *check_command_return(shell_t *shell, char *line, char **env)
 {
     char **tab = my_str_to_word_array(line, " \t");
 
@@ -26,7 +26,7 @@ shell_t *check_command_return(shell_t *shell, char *line)
         shell->return_value = 1;
     }
     if (isatty(0))
-        mini_printf("$> ");
+        print_prompt(env);
     return shell;
 }
 
@@ -38,27 +38,36 @@ static char *clean_cm(char *command)
     return my_strncpy(new_cm, command, nb - 1);
 }
 
-int my_sh(shell_t *shell)
+static void check_line(char *line, char **env, shell_t *shell)
+{
+    if (line != NULL) {
+        line = clean_cm(line);
+        shell = token_tree_cmd(line, shell);
+        shell = check_command_return(shell, line, env);
+    }
+}
+
+int my_sh(shell_t *shell, char **env)
 {
     char *line = NULL;
     size_t len = 0;
     int len_get = 0;
 
+    if (isatty(0))
+        signal(SIGINT, handler);
     while (1 != 2) {
         len_get = getline(&line, &len, stdin);
+        if (len_get == -1) {
+            print_exit();
+            break;
+        }
         if (len_get == -1)
             return shell->return_value;
-        if (line != NULL) {
-            line = clean_cm(line);
-            shell = token_tree_cmd(line, shell);
-            shell = check_command_return(shell, line);
-        }
-        if (shell->check == -1) {
-            mini_printf("exit\n");
-            return shell->return_value;
-        }
+        check_line(line, env, shell);
         line = NULL;
     }
+    free(line);
+    return 0;
 }
 
 int main(int ac, char **av, char **env)
@@ -66,8 +75,10 @@ int main(int ac, char **av, char **env)
     shell_t *shell = set_global(env);
     int exit = 0;
 
+    if (ac > 1)
+        return 84;
     if (isatty(0))
-        mini_printf("$> ");
-    exit = my_sh(shell);
+        print_prompt(env);
+    exit = my_sh(shell, env);
     return exit;
 }

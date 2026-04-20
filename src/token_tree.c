@@ -5,8 +5,8 @@
 ** The goal is to parc the cmd line
 */
 
-#include "struct.h"
-#include "libsrc.h"
+#include "../include/struct.h"
+#include "../include/libsrc.h"
 #include "my.h"
 
 int exec_semi_colon(char *token, shell_t **shell)

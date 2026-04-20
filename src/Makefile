@@ -16,6 +16,8 @@ SRC = set_global.c	\
 		main_tree_fnct.c	\
 		token_tree.c	\
 		path_handeling.c	\
+		utility.c \
+		new_prompt.c \
 		error_printf.c	\
 		auto_comp.c	\
 		get_tab_cmd.c	\
