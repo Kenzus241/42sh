@@ -19,6 +19,8 @@ SRC = main.c	\
 	src/error_printf.c	\
 	src/get_tab_cmd.c	\
 	src/auto_comp.c	\
+	src/utility.c \
+	src/new_prompt.c \
 
 CC = epiclang
 
@@ -46,4 +48,6 @@ fclean: clean
 	rm $(NAME)
 	make -C lib/my fclean
 
-re:	fclean all
+re:	all
+	rm $(OBJ)
+	make -C lib/my clean
