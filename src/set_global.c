@@ -104,8 +104,5 @@ shell_t *set_global(char **env)
     shell->last_path = my_strdup(getcwd(NULL, size));
     shell->std_in_out[0] = dup(STDOUT_FILENO);
     shell->std_in_out[1] = dup(STDIN_FILENO);
-    shell->history = NULL;
-    shell->history = NULL;
-    load_history(shell);
     return shell;
 }

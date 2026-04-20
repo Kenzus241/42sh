@@ -47,19 +47,14 @@ int my_sh(shell_t *shell)
     while (1 != 2) {
         len_get = getline(&line, &len, stdin);
         if (len_get == -1)
-        {
-            save_history(shell);
             return shell->return_value;
-        }
         if (line != NULL) {
             line = clean_cm(line);
-            shell->history = add_to_history(shell->history, line);
             shell = token_tree_cmd(line, shell);
             shell = check_command_return(shell, line);
         }
         if (shell->check == -1) {
             mini_printf("exit\n");
-            save_history(shell);
             return shell->return_value;
         }
         line = NULL;

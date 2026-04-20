@@ -5,8 +5,8 @@
 ** The lib of all the function in cpool
 */
 
-#ifndef MY
-    #define MY
+#ifndef MY_LIB
+    #define MY_LIB
     #define BIN "/bin/"
 void my_putchar(char c);
 

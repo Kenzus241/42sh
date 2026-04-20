@@ -1,23 +1,24 @@
-##
+#
 ## EPITECH PROJECT, 2025
 ## Makefile
 ## File description:
-## Fixed makefile
+## makefile
 ##
 
-SRC = main.c    \
-    src/check_all_redirection.c \
-    src/env.c   \
-    src/exec_command.c  \
-    src/get_cd.c    \
-    src/main_tree_fnct.c    \
-    src/set_global.c    \
-    src/token_tree.c    \
-    src/write_in_file.c \
-    src/path_handling.c \
-    src/sep_command.c   \
-    src/error_printf.c  \
-    src/history.c
+SRC = main.c	\
+	src/check_all_redirection.c	\
+	src/env.c	\
+	src/exec_command.c	\
+	src/get_cd.c	\
+	src/main_tree_fnct.c	\
+	src/set_global.c	\
+	src/token_tree.c	\
+	src/write_in_file.c	\
+	src/path_handling.c	\
+	src/sep_command.c	\
+	src/error_printf.c	\
+	src/get_tab_cmd.c	\
+	src/auto_comp.c	\
 
 CC = epiclang
 
@@ -29,25 +30,20 @@ CFLAGS = -g -Wextra -Wall -Iinclude
 
 LDFLAGS = -L lib/my
 
-LDLIB = -lmy
+LDLIB =  -lmy
 
 all : $(NAME)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
-
 $(NAME): $(OBJ)
 	make -C lib/my
-	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIB)
+	$(CC) $(SRC) -o $(NAME) $(CFLAGS) $(LDFLAGS) $(LDLIB)
 
 clean:
-	rm -f $(OBJ)
+	rm $(OBJ)
 	make -C lib/my clean
 
 fclean: clean
-	rm -f $(NAME)
+	rm $(NAME)
 	make -C lib/my fclean
 
-re: fclean all
-
-.PHONY: all clean fclean re
+re:	fclean all
