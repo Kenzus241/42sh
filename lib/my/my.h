@@ -65,4 +65,6 @@ char *my_strstr(char *str, char const *to_find);
 int is_alphanum(char c);
 
 char *my_nstrdup(char *src, int n);
+
+char **my_str_to_word_array_sh(char *str);
 #endif

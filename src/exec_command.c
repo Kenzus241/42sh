@@ -57,7 +57,7 @@ shell_t *parc_command(char *cm, shell_t *shell)
     shell->return_value = 0;
     if (shell->check != 0)
         return shell;
-    tab = my_str_to_word_array(cm, " \t");
+    tab = my_str_to_word_array_sh(cm);
     if (!tab)
         return shell;
     shell = execute_command(shell, tab);
