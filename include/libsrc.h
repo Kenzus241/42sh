@@ -14,6 +14,9 @@
 #include <string.h>
 #include <fcntl.h>
 #include "struct.h"
+#include <signal.h>
+#include <sys/types.h>
+#include <stdarg.h>
 
 #ifndef SRC
     #define SRC
@@ -23,6 +26,16 @@
     #define UNFOUND_COMMAND 256
     #define COMMAND_NOT_FOUND 127
     #define PERMISSION_DENIED 126
+    #define UNUSED __attribute__((unused))
+    #define MAX_PATH 256
+    #define RED "\033[31m"
+    #define GRN "\033[32m"
+    #define YEL "\033[33m"
+    #define CYAN "\033[1;36m"
+    #define BOLD "\033[1m"
+    #define BLUE "\033[1;34m"
+    #define RESET "\033[0m"
+
 shell_t *set_global(char **env);
 
 env_t *remove_node(env_t *list, int index);
@@ -35,6 +48,8 @@ shell_t *set_env(char **tab, shell_t *shell);
 
 char *my_getenv(char *search, char **env);
 
+int no_command(char *command);
+
 shell_t *get_cd(char **tab, shell_t *shell);
 
 shell_t *unset_env(char **tab, shell_t *shell);
@@ -46,8 +61,6 @@ shell_t *parc_command(char *cm, shell_t *shell);
 shell_t *write_in_file(char **tab, shell_t *shell, int index, int is_double);
 
 char ***get_all_command(char **tab);
-
-int no_command(char *command);
 
 char **get_all_sep(char **tab);
 
@@ -68,6 +81,16 @@ shell_t *found_path(char **tab, shell_t *shell);
 char **sep_command_in_tab(char *cm, char *sep);
 
 int error_printf(const char *format, ...);
+
+char *get_current_path(char **env_copy);
+
+void print_prompt(char **env_copy);
+
+char *get_env_value(char **env, char *arg);
+
+void print_exit(void);
+
+void handler(int num UNUSED);
 
 auto_comp_t *get_tab_command(char *cmd, shell_t *shell);
 

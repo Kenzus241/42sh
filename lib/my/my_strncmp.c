@@ -1,27 +1,23 @@
 /*
-** EPITECH PROJECT, 2025
-** strncmp.c
+** EPITECH PROJECT, 2026
+** G-PSU-200-LIL-2-1-minishell2-45
 ** File description:
-** The goal of this function is to compare string
+** my_strncmp
 */
 
-#include <stdio.h>
+#include "../../include/my.h"
 
 int my_strncmp(char const *s1, char const *s2, int n)
 {
-    for (int i = 0; i <= n - 1; i++) {
-        if (s2[i] == '\0') {
+    int i = 0;
+
+    while (i < n && s1[i] != '\0' && s2[i] != '\0') {
+        if (s1[i] != s2[i]) {
             return s1[i] - s2[i];
         }
-        if (s1[i] == '\0') {
-            return s1[i] - s2[i];
-        }
-        if (s1[i] > s2[i]) {
-            return s1[i] - s2[i];
-        }
-        if (s2[i] > s1[i]) {
-            return s1[i] - s2[i];
-        }
+        i++;
     }
+    if (i < n && s1[i] != s2[i])
+        return s1[i] - s2[i];
     return 0;
 }
