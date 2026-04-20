@@ -46,15 +46,21 @@ int my_sh(shell_t *shell)
 
     while (1 != 2) {
         len_get = getline(&line, &len, stdin);
-        if (len_get == -1)
+        if (len_get == -1) {
+            save_history(shell);
             return shell->return_value;
+        }
         if (line != NULL) {
             line = clean_cm(line);
+            if (no_command(line) == 1) {
+                shell->history = add_to_history(shell->history, line);
+            }
             shell = token_tree_cmd(line, shell);
             shell = check_command_return(shell, line);
         }
         if (shell->check == -1) {
             mini_printf("exit\n");
+            save_history(shell);
             return shell->return_value;
         }
         line = NULL;
@@ -68,6 +74,7 @@ int main(int ac, char **av, char **env)
 
     if (isatty(0))
         mini_printf("$> ");
+    load_history(shell);
     exit = my_sh(shell);
     return exit;
 }

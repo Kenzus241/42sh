@@ -76,4 +76,12 @@ auto_comp_t *add_cmd_to_list(auto_comp_t *list, char *name, char *dir);
 auto_comp_t *add_to_chain(auto_comp_t *full_list, auto_comp_t *chain_to_add);
 
 shell_t *auto_comp(char *line, shell_t *shell);
+
+shell_t *my_built_in_history(char **tab, shell_t *shell);
+
+void save_history(shell_t *shell);
+
+void load_history(shell_t *shell);
+
+history_t *add_to_history(history_t *history, char *command);
 #endif
