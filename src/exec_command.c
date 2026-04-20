@@ -38,10 +38,9 @@ static int check_command(char *cm)
 
 shell_t *execute_command(shell_t *shell, char **tab)
 {
-    function_t tab_f[] = {
+    command_t tab_f[] = {
         {"cd", get_cd}, {"env", show_env}, {"setenv", set_env},
-        {"unsetenv", unset_env}, {"history", my_built_in_history},
-        {NULL, NULL}};
+        {"unsetenv", unset_env}, {NULL, NULL}};
 
     for (int i = 0; tab_f[i].cmd != NULL; i++) {
         if (my_strcmp(tab_f[i].cmd, tab[0]) == 0)

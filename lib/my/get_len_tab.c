@@ -11,6 +11,8 @@ int get_len_tab(char **tab)
 {
     int counteur = 0;
 
+    if (!tab)
+        return 0;
     for (int i = 0; tab[i] != NULL; i++)
         counteur++;
     return counteur;
