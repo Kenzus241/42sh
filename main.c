@@ -42,6 +42,9 @@ static void check_line(char *line, char **env, shell_t *shell)
 {
     if (line != NULL) {
         line = clean_cm(line);
+        if (no_command(line) == 1) {
+            shell->history = add_to_history(shell->history, line);
+        }
         shell = token_tree_cmd(line, shell);
         shell = check_command_return(shell, line, env);
     }
@@ -58,16 +61,20 @@ int my_sh(shell_t *shell, char **env)
     while (1 != 2) {
         len_get = getline(&line, &len, stdin);
         if (len_get == -1) {
+            save_history(shell);
             print_exit();
             break;
         }
-        if (len_get == -1)
-            return shell->return_value;
+        
         check_line(line, env, shell);
+        if (shell->check == -1) {
+            save_history(shell);
+            break;
+        }
         line = NULL;
     }
     free(line);
-    return 0;
+    return shell->return_value; 
 }
 
 int main(int ac, char **av, char **env)
@@ -79,6 +86,7 @@ int main(int ac, char **av, char **env)
         return 84;
     if (isatty(0))
         print_prompt(env);
+    load_history(shell); 
     exit = my_sh(shell, env);
     return exit;
 }
