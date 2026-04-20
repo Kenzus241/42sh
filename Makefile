@@ -22,7 +22,7 @@ SRC = main.c	\
 
 CC = epiclang
 
-NAME = mysh
+NAME = 42sh
 
 OBJ = $(SRC:.c=.o)
 
