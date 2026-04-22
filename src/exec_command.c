@@ -40,7 +40,7 @@ shell_t *execute_command(shell_t *shell, char **tab)
 {
     command_t tab_f[] = {
         {"cd", get_cd}, {"env", show_env}, {"setenv", set_env},
-        {"unsetenv", unset_env}, {NULL, NULL}};
+        {"unsetenv", unset_env}, {"alias", exec_alias}, {NULL, NULL}};
 
     for (int i = 0; tab_f[i].cmd != NULL; i++) {
         if (my_strcmp(tab_f[i].cmd, tab[0]) == 0)
@@ -60,6 +60,7 @@ shell_t *parc_command(char *cm, shell_t *shell)
     tab = my_str_to_word_array(cm, " \t");
     if (!tab)
         return shell;
+    tab = check_alias(tab, shell->alias_list);
     shell = execute_command(shell, tab);
     shell->env = get_chain_to_tab(shell->env_lc);
     return shell;

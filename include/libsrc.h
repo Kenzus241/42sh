@@ -100,4 +100,8 @@ auto_comp_t *add_to_chain(auto_comp_t *full_list, auto_comp_t *chain_to_add);
 
 shell_t *auto_comp(char *line, shell_t *shell);
 
+int exec_alias(void);
+
+char *check_alias(char **tab, alias_t *alias_list);
+
 #endif
