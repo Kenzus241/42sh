@@ -10,9 +10,22 @@
 #include "libsrc.h"
 
 
-char **merge_tabs(char ** tab1, char **tab2)
+char **merge_tabs(char **alias_tab, char **old_tab)
 {
-    return NULL;
+    int size_a = 0;
+    int size_o = 0;
+    char **new_tab = NULL;
+
+    count_tab_len(alias_tab, old_tab, size_a, size_o);
+    new_tab = malloc(sizeof(char *) * (size_a + size_o + 1));
+    if (!new_tab)
+        return NULL;
+    for (int i = 0; i < size_a; i++)
+        new_tab[i] = my_strdup(alias_tab[i]);
+    for (int i = 0; i < size_o; i++)
+        new_tab[size_a + i] = my_strdup(old_tab[i]);
+    new_tab[size_a + size_o] = NULL;
+    return new_tab;
 }
 
 char *check_alias(char **tab, alias_t *alias_list)
