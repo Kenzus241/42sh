@@ -28,7 +28,7 @@ char **merge_tabs(char **alias_tab, char **old_tab)
     return new_tab;
 }
 
-char *check_alias(char **tab, alias_t *alias_list)
+char **check_alias(char **tab, alias_t *alias_list)
 {
     alias_t *tmp = alias_list;
     char **alias_tab = 0;

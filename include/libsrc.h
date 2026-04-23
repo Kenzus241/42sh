@@ -102,6 +102,6 @@ shell_t *auto_comp(char *line, shell_t *shell);
 
 int exec_alias(void);
 
-char *check_alias(char **tab, alias_t *alias_list);
+char **check_alias(char **tab, alias_t *alias_list);
 
 #endif
