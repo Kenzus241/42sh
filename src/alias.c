@@ -10,13 +10,22 @@
 #include "libsrc.h"
 
 
+static void count_tabs_len(char **tab1, char **tab2,
+    int i, int y)
+{
+    while(tab1 && tab1[i])
+        i++;
+    while (tab2 && tab2[y])
+        y++;
+}
+
 char **merge_tabs(char **alias_tab, char **old_tab)
 {
     int size_a = 0;
     int size_o = 0;
     char **new_tab = NULL;
 
-    count_tab_len(alias_tab, old_tab, size_a, size_o);
+    count_tabs_len(alias_tab, old_tab, &size_a, &size_o);
     new_tab = malloc(sizeof(char *) * (size_a + size_o + 1));
     if (!new_tab)
         return NULL;
@@ -39,6 +48,7 @@ char **check_alias(char **tab, alias_t *alias_list)
             alias_tab = my_str_to_word_array(tmp->value, "\t");
             new_tab = merge_tabs(alias_tab, &tab[1]);
             free(tab);
+            free(alias_tab);
             return new_tab;
         }
         tmp = tmp->next;
@@ -46,7 +56,7 @@ char **check_alias(char **tab, alias_t *alias_list)
     return tab;
 }
 
-int exec_alias(void)
+int exec_alias(char **tab, shell_t *shell)
 {
     return 0;
 }
