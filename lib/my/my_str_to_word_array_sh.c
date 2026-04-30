@@ -9,21 +9,35 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int count_words_sh(char *str)
+static bool is_delim(char c)
+{
+    if (c == ' ' || c == '\t' || c == '\n')
+        return true;
+    return false;
+}
+
+static int skip_word(char const *str, int i)
+{
+    bool in_quotes = false;
+
+    while (str[i] && (in_quotes || !is_delim(str[i]))) {
+        if (str[i] == '\'') {
+            in_quotes = !in_quotes;
+        }
+        i++;
+    }
+    return i;
+}
+
+static int count_words_sh(char const *str)
 {
     int count = 0;
-    bool in_quotes = false;
     int i = 0;
 
     while (str[i]) {
-        if (str[i] != ' ' && str[i] != '\t' && str[i] != '\n') {
+        if (!is_delim(str[i])) {
             count++;
-            while (str[i] && (in_quotes ||
-                    (str[i] != ' ' && str[i] != '\t' && str[i] != '\n'))) {
-                if (str[i] == '\'')
-                    in_quotes = !in_quotes;
-                i++;
-            }
+            i = skip_word(str, i);
         } else {
             i++;
         }
@@ -31,28 +45,23 @@ static int count_words_sh(char *str)
     return count;
 }
 
-char **my_str_to_word_array_sh(char *str)
+char **my_str_to_word_array_sh(char const *str)
 {
     int nb_words = count_words_sh(str);
     char **res = malloc(sizeof(char *) * (nb_words + 1));
-    bool in_quotes = false;
-    int i = 0;
+    int start = 0;
     int k = 0;
-    int start;
 
-    while (str[i]) {
-        if (str[i] != ' ' && str[i] != '\t' && str[i] != '\n') {
+    if (!res)
+        return NULL;
+    for  (int i = 0; str[i]; i++) {
+        if (!is_delim(str[i])) {
             start = i;
-            while (str[i] && (in_quotes || (str[i] != ' ' && str[i] != '\t' && str[i] != '\n'))) {
-                if (str[i] == '\'')
-                    in_quotes = !in_quotes;
-                i++;
-            }
-            res[k] = strndup(&str[start], i - start);
+            i = skip_word(str, i);
             k++;
-        } else {
+            res[k] = strndup(&str[start], i - start);
+        } else
             i++;
-        }
     }
     res[k] = NULL;
     return res;
