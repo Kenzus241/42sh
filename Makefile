@@ -22,6 +22,8 @@ SRC = main.c	\
 	src/history.c \
 	src/utility.c \
 	src/new_prompt.c \
+	src/job_control.c \
+	src/job_builtins.c
 
 CC = epiclang
 

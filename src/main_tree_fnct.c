@@ -13,8 +13,8 @@ shell_t *token_tree_cmd(char *cm, shell_t *shell)
 {
     char *tmp = 0;
     int redirection = 0;
-    const token_t l_tok[] = { {";", exec_semi_colon}, {"|", exec_pipe},
-        {">>", exec_stdout}, {"<", exec_stdin},
+    const token_t l_tok[] = { {"&", exec_background}, {";", exec_semi_colon},
+        {"|", exec_pipe}, {">>", exec_stdout}, {"<", exec_stdin},
         {">", exec_stdout}, {"<<", exec_stdin}, {0, 0} };
 
     shell->return_value = 0;

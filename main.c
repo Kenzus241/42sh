@@ -25,6 +25,7 @@ shell_t *check_command_return(shell_t *shell, char *line, char **env)
         error_printf("%s: Command not found.\n", tab[0]);
         shell->return_value = 1;
     }
+    update_jobs(shell);
     if (isatty(0))
         print_prompt(env);
     return shell;
@@ -54,39 +55,37 @@ int my_sh(shell_t *shell, char **env)
 {
     char *line = NULL;
     size_t len = 0;
-    int len_get = 0;
 
-    if (isatty(0))
+    if (isatty(0)) {
         signal(SIGINT, handler);
-    while (1 != 2) {
-        len_get = getline(&line, &len, stdin);
-        if (len_get == -1) {
-            save_history(shell);
-            print_exit();
-            break;
-        }
-        
+        signal(SIGTSTP, SIG_IGN);
+        signal(SIGTTIN, SIG_IGN);
+        signal(SIGTTOU, SIG_IGN);
+    }
+    while (getline(&line, &len, stdin) != -1) {
         check_line(line, env, shell);
-        if (shell->check == -1) {
-            save_history(shell);
+        if (shell->check == -1)
             break;
-        }
         line = NULL;
     }
+    save_history(shell);
+    if (shell->check != -1)
+        print_exit();
     free(line);
-    return shell->return_value; 
+    return shell->return_value;
 }
 
-int main(int ac, char **av, char **env)
+int main(int ac, char **av UNUSED, char **env)
 {
     shell_t *shell = set_global(env);
     int exit = 0;
 
     if (ac > 1)
         return 84;
+    update_jobs(shell);
     if (isatty(0))
         print_prompt(env);
-    load_history(shell); 
+    load_history(shell);
     exit = my_sh(shell, env);
     return exit;
 }
