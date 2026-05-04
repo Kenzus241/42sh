@@ -43,9 +43,9 @@ static void count_tabs_len(char **tab1, char **tab2,
     int *i, int *y)
 {
     while (tab1 && tab1[*i])
-        i++;
+        (*i)++;
     while (tab2 && tab2[*y])
-        y++;
+        (*y)++;
 }
 
 char **merge_tabs(char **alias_tab, char **old_tab)
