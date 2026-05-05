@@ -9,12 +9,22 @@
 #include "include/libsrc.h"
 #include "include/struct.h"
 
+static void free_my_tab(char **tab)
+{
+    if (!tab)
+        return;
+    for (int i = 0; tab[i] != NULL; i++)
+        free(tab[i]);
+    free(tab);
+}
+
 shell_t *check_command_return(shell_t *shell, char *line, char **env)
 {
     char **tab = my_str_to_word_array(line, " \t");
 
     if (shell->check == 1) {
         shell->check = -1;
+        free_my_tab(tab);
         return shell;
     }
     if (shell->return_value == -2) {
@@ -28,26 +38,43 @@ shell_t *check_command_return(shell_t *shell, char *line, char **env)
     update_jobs(shell);
     if (isatty(0))
         print_prompt(env);
+    free_my_tab(tab);
     return shell;
 }
 
 static char *clean_cm(char *command)
 {
     int nb = my_strlen(command);
-    char *new_cm = malloc(nb);
+    char *new_cm;
 
-    return my_strncpy(new_cm, command, nb - 1);
+    if (nb <= 0)
+        return NULL;
+    new_cm = malloc(nb + 1);
+    if (!new_cm)
+        return NULL;
+    my_strncpy(new_cm, command, nb - 1);
+    new_cm[nb - 1] = '\0';
+    return new_cm;
 }
 
 static void check_line(char *line, char **env, shell_t *shell)
 {
+    char *cleaned;
+
     if (line != NULL) {
-        line = clean_cm(line);
-        if (no_command(line) == 1) {
-            shell->history = add_to_history(shell->history, line);
+        cleaned = clean_cm(line);
+        if (!cleaned)
+            return;
+        if (cleaned[0] == '\0') {
+            free(cleaned);
+            return;
         }
-        shell = token_tree_cmd(line, shell);
-        shell = check_command_return(shell, line, env);
+        if (no_command(cleaned) == 1) {
+            shell->history = add_to_history(shell->history, cleaned);
+        }
+        shell = token_tree_cmd(cleaned, shell);
+        shell = check_command_return(shell, cleaned, env);
+        free(cleaned);
     }
 }
 
@@ -66,7 +93,6 @@ int my_sh(shell_t *shell, char **env)
         check_line(line, env, shell);
         if (shell->check == -1)
             break;
-        line = NULL;
     }
     save_history(shell);
     if (shell->check != -1)
