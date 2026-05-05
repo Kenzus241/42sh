@@ -51,17 +51,19 @@ char **my_str_to_word_array_sh(char const *str)
     char **res = malloc(sizeof(char *) * (nb_words + 1));
     int start = 0;
     int k = 0;
+    int i = 0;
 
     if (!res)
         return NULL;
-    for  (int i = 0; str[i]; i++) {
-        if (!is_delim(str[i])) {
-            start = i;
-            i = skip_word(str, i);
-            k++;
-            res[k] = strndup(&str[start], i - start);
-        } else
+    while (str[i]) {
+        if (is_delim(str[i])) {
             i++;
+            continue;
+        }
+        start = i;
+        i = skip_word(str, i);
+        res[k] = strndup(&str[start], i - start);
+        k++;
     }
     res[k] = NULL;
     return res;
