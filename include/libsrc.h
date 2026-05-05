@@ -100,6 +100,10 @@ auto_comp_t *add_to_chain(auto_comp_t *full_list, auto_comp_t *chain_to_add);
 
 shell_t *auto_comp(char *line, shell_t *shell);
 
+shell_t *exec_alias(char **tab, shell_t *shell);
+
+char **check_alias(char **tab, alias_t *alias_list);
+
 shell_t *my_built_in_history(char **tab, shell_t *shell);
 
 void save_history(shell_t *shell);

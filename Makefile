@@ -11,6 +11,7 @@ SRC = main.c	\
 	src/exec_command.c	\
 	src/get_cd.c	\
 	src/main_tree_fnct.c	\
+	src/alias.c \
 	src/set_global.c	\
 	src/token_tree.c	\
 	src/write_in_file.c	\
