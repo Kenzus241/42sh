@@ -34,7 +34,7 @@ history_t *add_to_history(history_t *history, char *command)
     history_t *temp = history;
 
     if (!new_node || !command)
-        return history; 
+        return history;
     new_node->command = my_strdup(command);
     new_node->time_str = get_current_time();
     new_node->next = NULL;
@@ -44,7 +44,7 @@ history_t *add_to_history(history_t *history, char *command)
         return new_node;
     }
     while (temp->next != NULL)
-        temp = temp->next; 
+        temp = temp->next;
     new_node->id = temp->id + 1;
     new_node->prev = temp;
     temp->next = new_node;
@@ -98,7 +98,8 @@ shell_t *my_built_in_history(char **tab, shell_t *shell)
         return shell;
     }
     while (temp != NULL) {
-        mini_printf("    %d  %s\t%s\n", temp->id, temp->time_str, temp->command);
+        mini_printf("    %d  %s\t%s\n", temp->id, temp->time_str,
+            temp->command);
         temp = temp->next;
     }
     shell->return_value = 0;

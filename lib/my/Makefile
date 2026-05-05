@@ -25,6 +25,7 @@ SRC = my_getnbr.c     \
 		mini_printf.c	\
 		get_len_tab.c	\
 		my_str_to_word_array.c	\
+		my_str_to_word_array_sh.c	\
 		my_tabdup.c	\
 		is_digits.c \
 		my_dstrncpy.c	\

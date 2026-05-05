@@ -20,6 +20,7 @@ SRC = main.c	\
 	src/error_printf.c	\
 	src/get_tab_cmd.c	\
 	src/auto_comp.c	\
+	src/history.c \
 	src/utility.c \
 	src/new_prompt.c \
 
@@ -42,11 +43,11 @@ $(NAME): $(OBJ)
 	$(CC) $(SRC) -o $(NAME) $(CFLAGS) $(LDFLAGS) $(LDLIB)
 
 clean:
-	rm $(OBJ)
+	rm -f $(OBJ)
 	make -C lib/my clean
 
 fclean: clean
-	rm $(NAME)
+	rm -f $(NAME)
 	make -C lib/my fclean
 
 re:	all

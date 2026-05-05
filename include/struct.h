@@ -29,6 +29,13 @@ typedef struct alias_s {
     struct alias_s *next;
 } alias_t;
 
+typedef struct history_s {
+    int id;
+    char *time_str;
+    char *command;
+    struct history_s *next;
+    struct history_s *prev;
+} history_t;
 typedef struct shell {
     env_t *env_lc;
     alias_t *alias_list;
@@ -43,6 +50,7 @@ typedef struct shell {
     char **list_sep;
 
     pid_t pid;
+    history_t *history;
 }shell_t;
 
 typedef struct command_s {

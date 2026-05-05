@@ -26,7 +26,7 @@ int exec_semi_colon(char *token, shell_t **shell)
     return (*shell)->return_value;
 }
 
-static void handle_right_part(int exit_status, char *right, shell_t **shell,
+static void handle_right_part(char *right, shell_t **shell,
     int *fd)
 {
     dup2(fd[0], STDIN_FILENO);
@@ -39,7 +39,6 @@ static int create_pipe(shell_t **shell, char *left, char *right)
 {
     int fd[2];
     pid_t pid;
-    int exit_status = 0;
 
     pipe(fd);
     pid = fork();
@@ -51,7 +50,7 @@ static int create_pipe(shell_t **shell, char *left, char *right)
         exit((*shell)->return_value);
     }
     if (pid > 0)
-        handle_right_part(exit_status, right, shell, fd);
+        handle_right_part(right, shell, fd);
     waitpid(pid, NULL, 0);
     dup2((*shell)->std_in_out[1], STDIN_FILENO);
     return 0;

@@ -21,6 +21,7 @@ SRC = set_global.c	\
 		error_printf.c	\
 		auto_comp.c	\
 		get_tab_cmd.c	\
+		history.c
 
 OBJ =	$(SRC:.c=.o)
 
