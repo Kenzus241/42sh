@@ -139,13 +139,13 @@ shell_t *auto_comp(char *line, shell_t *shell)
     file_tab = add_to_chain(file_tab, cm_tab);
     merge_sort_type(&file_tab);
     file_tab = clean_cmd_list(file_tab);
-    while (file_tab != 0) {
-        printf("%s\n", file_tab->cmd);
-        file_tab = file_tab->next;
-    }
-    if (cm_tab)
-        free(cm_tab);
-    if (file_tab)
-        free(file_tab);
+    if (file_tab->next != NULL) {
+        while (file_tab != 0) {
+            shell->auto_comp = 0;
+            printf("%s\n", file_tab->cmd);
+            file_tab = file_tab->next;
+        }
+    } else
+        shell->auto_comp = strdup(file_tab->cmd);
     return shell;
 }
