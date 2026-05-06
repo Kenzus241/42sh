@@ -36,7 +36,6 @@ void free_alias_list(alias_t *alias_list)
             free(tmp->value);
         free(tmp);
     }
-
 }
 
 static void count_tabs_len(char **tab1, char **tab2,
@@ -104,8 +103,62 @@ static void add_or_update_alias(char *name, char *value, shell_t *shell)
     }
 }
 
+static char *remove_around_quotes(char *value)
+{
+    int len = my_strlen(value);
+    char *new_value = NULL;
+    int j = 0;
+
+    if (len < 2)
+        return value;
+    if ((value[0] != '\'' && value[0] != '"') || value[0] != value[len - 1])
+        return value;
+    new_value = malloc(sizeof(char) * (len - 1));
+    if (!new_value)
+        return value;
+    for (int i = 1; i < len - 1; i++) {
+        new_value[j] = value[i];
+        j++;
+    }
+    new_value[j] = '\0';
+    free(value);
+    return new_value;
+}
+
+static int add_word_to_value(char *value, char **tab, int index, int i)
+{
+    for (int j = 0; tab[i][j]; j++) {
+        value[index] = tab[i][j];
+        index++;
+    }
+    if (tab[i + 1]) {
+        value[index] = ' ';
+        index++;
+    }
+    return index;
+}
+
+static char *get_alias_value(char **tab)
+{
+    int len = 0;
+    char *value = NULL;
+    int index = 0;
+
+    for (int i = 2; tab[i]; i++)
+        len += my_strlen(tab[i]) + 1;
+    value = malloc(sizeof(char) * (len + 1));
+    if (!value)
+        return NULL;
+    for (int i = 2; tab[i]; i++)
+        index = add_word_to_value(value, tab, index, i);
+    value[index] = '\0';
+    return remove_around_quotes(value);
+}
+
 shell_t *exec_alias(char **tab, shell_t *shell)
 {
+    char *value = NULL;
+
     if (tab[1] == NULL) {
         for (alias_t *tmp = shell->alias_list; tmp; tmp = tmp->next) {
             mini_printf("%s\t%s\n", tmp->name, tmp->value);
@@ -113,7 +166,11 @@ shell_t *exec_alias(char **tab, shell_t *shell)
         return shell;
     }
     if (tab[1] && tab[2]) {
-        add_or_update_alias(tab[1], tab[2], shell);
+        value = get_alias_value(tab);
+        if (!value)
+            return shell;
+        add_or_update_alias(tab[1], value, shell);
+        free(value);
     }
     return shell;
 }
