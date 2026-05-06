@@ -98,38 +98,6 @@ int exec_stdout(char *token, shell_t **shell)
     return (*shell)->return_value;
 }
 
-static int read_shell_input(char *r_part, shell_t *shell)
-{
-    char *input = dstrndup(r_part, 2, my_strlen(r_part) - 1);
-
-    dup2(STDIN_FILENO, STDOUT_FILENO);
-    mini_printf("%s", input);
-    dup2(shell->std_in_out[0], STDOUT_FILENO);
-    return 2;
-}
-
-static int read_file_input(char *r_part)
-{
-    char *filepath = 0;
-    int pos[2] = {-1, -1};
-    int fd = 0;
-
-    for (int i = 0; r_part[i] != '\0'; i++) {
-        if (is_alphanum(r_part[i]) == 1 && pos[0] == -1)
-            pos[0] = i;
-        if (is_alphanum(r_part[i]) == 0 && pos[0] != -1)
-            pos[1] = i;
-    }
-    if (pos[0] != -1 && pos[1] == -1)
-        pos[1] = my_strlen(r_part);
-    filepath = dstrndup(r_part, pos[0], pos[1]);
-    fd = open(filepath, O_RDONLY);
-    if (fd == -1)
-        return fd;
-    dup2(fd, STDIN_FILENO);
-    return 0;
-}
-
 int exec_stdin(char *token, shell_t **shell)
 {
     char **tab = sep_command_in_tab(token, "<");
