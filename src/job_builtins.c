@@ -77,7 +77,10 @@ shell_t *my_bg(char **tab UNUSED, shell_t *shell)
         shell->return_value = 1;
         return shell;
     }
-    kill(-job->pgid, SIGCONT);
+    while (job->next != NULL) {
+        job = job->next;
+    }
+    kill(-job->pid, SIGCONT);
     job->state = RUNNING;
     mini_printf("[%d] %d\n", job->id, job->pid);
     shell->return_value = 0;
@@ -93,7 +96,10 @@ shell_t *my_fg(char **tab UNUSED, shell_t *shell)
         shell->return_value = 1;
         return shell;
     }
-    kill(-job->pgid, SIGCONT);
+    while (job->next != NULL) {
+        job = job->next;
+    }
+    kill(-job->pid, SIGCONT);
     job->state = RUNNING;
     wait_foreground_process(shell, job->pid);
     shell->return_value = 0;
