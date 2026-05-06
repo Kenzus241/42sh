@@ -85,11 +85,13 @@ int my_sh(shell_t *shell, char **env)
 
     if (isatty(0)) {
         signal(SIGINT, handler);
-        signal(SIGTSTP, SIG_IGN);
-        signal(SIGTTIN, SIG_IGN);
-        signal(SIGTTOU, SIG_IGN);
-    }
-    while (getline(&line, &len, stdin) != -1) {
+    while (1 != 2) {
+        len_get = getline(&line, &len, stdin);
+        if (len_get == -1) {
+            save_history(shell);
+            print_exit();
+            break;
+        }
         check_line(line, env, shell);
         if (shell->check == -1)
             break;
