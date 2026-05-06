@@ -23,6 +23,13 @@ typedef struct env {
     char *env;
     struct env *next;
 }env_t;
+
+typedef struct alias_s {
+    char *name;
+    char *value;
+    struct alias_s *next;
+} alias_t;
+
 typedef struct history_s {
     int id;
     char *time_str;
@@ -45,6 +52,7 @@ typedef struct job_s {
 } job_t;
 typedef struct shell {
     env_t *env_lc;
+    alias_t *alias_list;
     char **env;
     int return_value;
     int exit;
@@ -54,6 +62,7 @@ typedef struct shell {
     int std_in_out[2];
     char ***all_command;
     char **list_sep;
+
     pid_t pid;
     history_t *history;
     job_t *jobs;
