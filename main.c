@@ -65,7 +65,6 @@ int my_sh(shell_t *shell, char **env)
             print_exit();
             break;
         }
-        
         check_line(line, env, shell);
         if (shell->check == -1) {
             save_history(shell);
@@ -77,7 +76,7 @@ int my_sh(shell_t *shell, char **env)
     return shell->return_value; 
 }
 
-int main(int ac, char **av, char **env)
+int main(int ac, UNUSED char **av, char **env)
 {
     shell_t *shell = set_global(env);
     int exit = 0;
