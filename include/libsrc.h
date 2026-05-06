@@ -104,6 +104,8 @@ shell_t *exec_alias(char **tab, shell_t *shell);
 
 shell_t *exec_unalias(char **tab, shell_t *shell);
 
+int exec_backticks(char *token, shell_t **shell);
+
 char **check_alias(char **tab, alias_t *alias_list);
 
 shell_t *my_built_in_history(char **tab, shell_t *shell);

@@ -23,6 +23,7 @@ SRC = main.c	\
 	src/auto_comp.c	\
 	src/history.c \
 	src/utility.c \
+	src/backticks.c	\
 	src/new_prompt.c \
 
 CC = epiclang
