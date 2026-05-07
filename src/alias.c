@@ -160,9 +160,8 @@ shell_t *exec_alias(char **tab, shell_t *shell)
     char *value = NULL;
 
     if (tab[1] == NULL) {
-        for (alias_t *tmp = shell->alias_list; tmp; tmp = tmp->next) {
+        for (alias_t *tmp = shell->alias_list; tmp; tmp = tmp->next)
             mini_printf("%s\t%s\n", tmp->name, tmp->value);
-        }
         return shell;
     }
     if (tab[1] && tab[2]) {

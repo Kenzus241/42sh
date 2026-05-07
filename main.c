@@ -50,14 +50,11 @@ static void check_line(char *line, char **env, shell_t *shell)
     }
 }
 
-int my_sh(shell_t *shell, char **env)
+static void shell_loop(shell_t *shell, char *line, char **env)
 {
-    char *line = NULL;
     size_t len = 0;
     int len_get = 0;
 
-    if (isatty(0))
-        signal(SIGINT, handler);
     while (1 != 2) {
         len_get = getline(&line, &len, stdin);
         if (len_get == -1) {
@@ -65,7 +62,6 @@ int my_sh(shell_t *shell, char **env)
             print_exit();
             break;
         }
-        
         check_line(line, env, shell);
         if (shell->check == -1) {
             save_history(shell);
@@ -73,11 +69,20 @@ int my_sh(shell_t *shell, char **env)
         }
         line = NULL;
     }
-    free(line);
-    return shell->return_value; 
 }
 
-int main(int ac, char **av, char **env)
+int my_sh(shell_t *shell, char **env)
+{
+    char *line = NULL;
+
+    if (isatty(0))
+        signal(SIGINT, handler);
+    shell_loop(shell, line, env);
+    free(line);
+    return shell->return_value;
+}
+
+int main(int ac, UNUSED char **av, char **env)
 {
     shell_t *shell = set_global(env);
     int exit = 0;
@@ -86,7 +91,7 @@ int main(int ac, char **av, char **env)
         return 84;
     if (isatty(0))
         print_prompt(env);
-    load_history(shell); 
+    load_history(shell);
     exit = my_sh(shell, env);
     return exit;
 }

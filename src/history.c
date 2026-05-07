@@ -88,6 +88,22 @@ void save_history(shell_t *shell)
     close(fd);
 }
 
+static void print_history_padding(int id)
+{
+    int spaces = 5;
+
+    if (id > 9)
+        spaces = 4;
+    if (id > 99)
+        spaces = 3;
+    if (id > 999)
+        spaces = 2;
+    if (id > 9999)
+        spaces = 1;
+    for (int i = 0; i < spaces; i++)
+        mini_printf(" ");
+}
+
 shell_t *my_built_in_history(char **tab, shell_t *shell)
 {
     history_t *temp = shell->history;
@@ -98,8 +114,8 @@ shell_t *my_built_in_history(char **tab, shell_t *shell)
         return shell;
     }
     while (temp != NULL) {
-        mini_printf("    %d  %s\t%s\n", temp->id, temp->time_str,
-            temp->command);
+        print_history_padding(temp->id);
+        mini_printf("%d  %s   %s\n", temp->id, temp->time_str, temp->command);
         temp = temp->next;
     }
     shell->return_value = 0;
