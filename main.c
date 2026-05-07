@@ -25,8 +25,6 @@ shell_t *check_command_return(shell_t *shell, char *line, char **env)
         error_printf("%s: Command not found.\n", tab[0]);
         shell->return_value = 1;
     }
-    if (isatty(0))
-        print_prompt(env);
     return shell;
 }
 
@@ -106,7 +104,6 @@ int main(int ac, UNUSED char **av, char **env)
     if (ac > 1)
         return 84;
     if (isatty(0))
-        print_prompt(env);
     load_history(shell);
     exit = my_sh(shell, env);
     return exit;
