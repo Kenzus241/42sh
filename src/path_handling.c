@@ -27,6 +27,10 @@ static int my_exec_command(char *pathcm, char **tab, shell_t *shell)
 
     if (pid == 0) {
         setpgid(0, 0);
+        signal(SIGTSTP, SIG_DFL);
+        signal(SIGINT, SIG_DFL);
+        signal(SIGTTIN, SIG_DFL);
+        signal(SIGTTOU, SIG_DFL);
         execve(pathcm, tab, shell->env);
         exit(get_valid_status());
     } else {

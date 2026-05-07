@@ -11,26 +11,36 @@
 #include <signal.h>
 #include <sys/wait.h>
 
+static void handle_stopped_job(shell_t *shell, pid_t pid)
+{
+    job_t *tmp = shell->jobs;
+
+    mini_printf("\nSuspended\n");
+    while (tmp != NULL && tmp->pid != pid)
+        tmp = tmp->next;
+    if (tmp == NULL)
+        add_job(shell, pid, STOPPED);
+    else
+        tmp->state = STOPPED;
+}
+
 void wait_foreground_process(shell_t *shell, pid_t pid)
 {
     int status = 0;
-    job_t *tmp;
+    pid_t my_pgid;
+    int is_fg;
 
-    tcsetpgrp(STDIN_FILENO, pid);
+    my_pgid = getpgrp();
+    is_fg = (tcgetpgrp(STDIN_FILENO) == my_pgid);
+    if (is_fg)
+        tcsetpgrp(STDIN_FILENO, pid);
     waitpid(pid, &status, WUNTRACED);
-    if (WIFSTOPPED(status)) {
-        mini_printf("\nSuspended\n");
-        tmp = shell->jobs;
-        while (tmp != NULL && tmp->pid != pid)
-            tmp = tmp->next;
-        if (tmp == NULL)
-            add_job(shell, pid, STOPPED);
-        else
-            tmp->state = STOPPED;
-    } else if (WIFEXITED(status)) {
+    if (WIFSTOPPED(status))
+        handle_stopped_job(shell, pid);
+    else if (WIFEXITED(status))
         shell->return_value = WEXITSTATUS(status);
-    }
-    tcsetpgrp(STDIN_FILENO, getpgrp());
+    if (is_fg)
+        tcsetpgrp(STDIN_FILENO, my_pgid);
 }
 
 static void handle_bg_parent(char *left, char *right, pid_t pid, shell_t **sh)
