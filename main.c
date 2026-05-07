@@ -9,7 +9,7 @@
 #include "include/libsrc.h"
 #include "include/struct.h"
 
-shell_t *check_command_return(shell_t *shell, char *line, char **env)
+shell_t *check_command_return(shell_t *shell, char *line)
 {
     char **tab = my_str_to_word_array(line, " \t");
 
@@ -32,10 +32,13 @@ static char *clean_cm(char *command)
 {
     int nb = my_strlen(command);
     char *new_cm = malloc(nb);
+
+    if (!new_cm)
+        return NULL;
     return my_strncpy(new_cm, command, nb - 1);
 }
 
-static void check_line(char *line, char **env, shell_t *shell)
+static void check_line(char *line, shell_t *shell)
 {
     if (line != NULL) {
         line = clean_cm(line);
@@ -43,7 +46,7 @@ static void check_line(char *line, char **env, shell_t *shell)
             shell->history = add_to_history(shell->history, line);
         }
         shell = token_tree_cmd(line, shell);
-        shell = check_command_return(shell, line, env);
+        shell = check_command_return(shell, line);
     }
 }
 
@@ -70,7 +73,7 @@ static void shell_loop(shell_t *shell, char *line, char **env)
         }
         if (!line || line[0] == '\n' || line[0] == '\0')
             continue;
-        check_line(line, env, shell);
+        check_line(line, shell);
         if (shell->check == -1) {
             save_history(shell);
             break;
@@ -103,7 +106,6 @@ int main(int ac, UNUSED char **av, char **env)
 
     if (ac > 1)
         return 84;
-    if (isatty(0))
     load_history(shell);
     exit = my_sh(shell, env);
     return exit;

@@ -50,7 +50,7 @@ int get_len_tab(char **tab);
 
 char **my_str_to_word_array(char const *str, char const *seps);
 
-char *my_strcatdup(char *stra, char const *strb);
+char *my_strcatdup(char *stra, char *strb);
 
 char *my_strncpy(char *dest, char const *src, int len);
 

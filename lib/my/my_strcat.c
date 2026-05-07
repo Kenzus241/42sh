@@ -18,7 +18,7 @@ char *my_strcat(char *dest, char const *src)
     return dest;
 }
 
-char *my_strcatdup(char *stra, char const *strb)
+char *my_strcatdup(char *stra, char *strb)
 {
     int lenb = my_strlen(strb);
     int lena = my_strlen(stra);
