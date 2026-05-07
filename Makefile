@@ -5,26 +5,33 @@
 ## makefile
 ##
 
+SRC_DIR = src/
+
+HANG_DIR = $(SRC_DIR)hangman/
+
 SRC = main.c	\
-	src/check_all_redirection.c	\
-	src/env.c	\
-	src/exec_command.c	\
-	src/get_cd.c	\
-	src/main_tree_fnct.c	\
-	src/alias.c \
-	src/unalias.c \
-	src/set_global.c	\
-	src/token_tree.c	\
-	src/write_in_file.c	\
-	src/path_handling.c	\
-	src/sep_command.c	\
-	src/error_printf.c	\
-	src/get_tab_cmd.c	\
-	src/auto_comp.c	\
-	src/history.c \
-	src/utility.c \
-	src/backticks.c	\
-	src/new_prompt.c \
+	$(SRC_DIR)check_all_redirection.c	\
+	$(SRC_DIR)env.c	\
+	$(SRC_DIR)exec_command.c	\
+	$(SRC_DIR)get_cd.c	\
+	$(SRC_DIR)main_tree_fnct.c	\
+	$(SRC_DIR)alias.c \
+	$(SRC_DIR)unalias.c \
+	$(SRC_DIR)set_global.c	\
+	$(SRC_DIR)token_tree.c	\
+	$(SRC_DIR)write_in_file.c	\
+	$(SRC_DIR)path_handling.c	\
+	$(SRC_DIR)sep_command.c	\
+	$(SRC_DIR)error_printf.c	\
+	$(SRC_DIR)get_tab_cmd.c	\
+	$(SRC_DIR)auto_comp.c	\
+	$(SRC_DIR)history.c \
+	$(SRC_DIR)utility.c \
+	$(SRC_DIR)backticks.c	\
+	$(SRC_DIR)new_prompt.c \
+	$(HANG_DIR)hangman.c\
+	$(HANG_DIR)asterix_word_converter.c\
+	$(HANG_DIR)launch_hangman.c\
 
 CC = epiclang
 

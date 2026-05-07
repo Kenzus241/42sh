@@ -18,3 +18,11 @@ void print_exit(void)
     if (isatty(0))
         mini_printf("exit\n");
 }
+
+void remove_back_slash_n(char *line)
+{
+    if (!line)
+        return;
+    if (line[strlen(line) - 1] == '\n')
+        line[strlen(line) - 1] = '\0';
+}

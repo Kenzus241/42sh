@@ -36,12 +36,66 @@ static int check_command(char *cm)
     return 0;
 }
 
+static hangman_t *init_hangman_struct(void)
+{
+    hangman_t *hm = malloc(sizeof(hangman_t));
+
+    if (!hm)
+        return NULL;
+    hm->tries = 10;
+    return hm;
+}
+
+static int validate_hangman_args(char **tab, shell_t *shell)
+{
+    int ac = get_len_tab(tab);
+
+    if (ac < 2) {
+        write(2, "hangman: missing file operand\n", 30);
+        shell->return_value = 84;
+        return 84;
+    }
+    return ac;
+}
+
+static int run_hangman_game(hangman_t *hm, char **av)
+{
+    hm->filepath = av[1];
+    hm->word = hm->file_content[(random() % 3) - 1];
+    return launch_hangman(hm);
+}
+
+shell_t *exec_hangman(char **tab, shell_t *shell)
+{
+    hangman_t *hm = init_hangman_struct();
+    int ac = 0;
+
+    if (!hm) {
+        shell->return_value = 84;
+        return shell;
+    }
+    ac = validate_hangman_args(tab, shell);
+    if (ac == 84) {
+        free(hm);
+        return shell;
+    }
+    if (handle_error(ac, tab, hm) == 84) {
+        shell->return_value = 84;
+        free_all(hm);
+        return shell;
+    }
+    shell->return_value = run_hangman_game(hm, tab);
+    free_all(hm);
+    return shell;
+}
+
 shell_t *execute_command(shell_t *shell, char **tab)
 {
     command_t tab_f[] = {
         {"cd", get_cd}, {"env", show_env}, {"setenv", set_env},
         {"unsetenv", unset_env}, {"alias", exec_alias},
         {"unalias", exec_unalias}, {"history", my_built_in_history},
+        {"hangman", exec_hangman},
         {NULL, NULL}};
 
     for (int i = 0; tab_f[i].cmd != NULL; i++) {

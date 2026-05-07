@@ -21,7 +21,10 @@ SRC = set_global.c	\
 		error_printf.c	\
 		auto_comp.c	\
 		get_tab_cmd.c	\
-		history.c
+		history.c \
+		hangman/hangman.c\
+	    hangman/asterix_word_converter.c\
+		hangman/launch_hangman.c\
 
 OBJ =	$(SRC:.c=.o)
 

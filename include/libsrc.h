@@ -14,8 +14,11 @@
 #include <string.h>
 #include <fcntl.h>
 #include "struct.h"
+#include <limits.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <stdarg.h>
 
 #ifndef SRC
@@ -115,4 +118,16 @@ void save_history(shell_t *shell);
 void load_history(shell_t *shell);
 
 history_t *add_to_history(history_t *history, char *command);
+
+void play_animation(int num_frames, int loops);
+
+char *convert_word_in_strx(hangman_t *hm);
+
+void remove_back_slash_n(char *line);
+
+int handle_error(int ac, char **av, hangman_t *hm);
+
+void free_all(hangman_t *hm);
+
+int launch_hangman(hangman_t *hm);
 #endif
