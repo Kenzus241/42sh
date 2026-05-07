@@ -139,6 +139,7 @@ shell_t *execute_command(shell_t *shell, char **tab)
         {"cd", get_cd}, {"env", show_env}, {"setenv", set_env},
         {"unsetenv", unset_env}, {"alias", exec_alias},
         {"unalias", exec_unalias}, {"history", my_built_in_history},
+        {"bg", my_bg}, {"fg", my_fg},
         {NULL, NULL}};
 
     for (int i = 0; tab_f[i].cmd != NULL; i++) {
