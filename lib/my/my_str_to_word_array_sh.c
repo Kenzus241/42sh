@@ -18,12 +18,21 @@ static bool is_delim(char c)
 
 static int skip_word(char const *str, int i)
 {
-    bool in_quotes = false;
+    bool in_sq = false;
+    bool in_dq = false;
 
-    while (str[i] && (in_quotes || !is_delim(str[i]))) {
-        if (str[i] == '\'') {
-            in_quotes = !in_quotes;
+    while (str[i]) {
+        if (str[i] == '\\' && !in_sq) {
+            i++;
+            i++;
+            continue;
         }
+        if (str[i] == '\'' && !in_dq)
+            in_sq = !in_sq;
+        if (str[i] == '\"' && !in_sq)
+            in_dq = !in_dq;
+        if (!in_sq && !in_dq && is_delim(str[i]))
+            break;
         i++;
     }
     return i;
