@@ -53,7 +53,7 @@ int verify_option_err(const char *format, va_list list, int i)
         return 1;
     }
     if (format[i + 1] == 'c') {
-        my_errorchar(va_arg(list, char));
+        my_errorchar((char) va_arg(list, int));
         return 1;
     }
     if (format[i + 1] == '%') {
