@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MYSHELL="$PWD/../mysh"
+MYSHELL="$PWD/../42sh"
 REFER="/bin/tcsh -f"
 TRAPSIG=0
 
@@ -114,7 +114,7 @@ load_test()
       echo "Test $id ($NAME) : ❌ - Check output in /tmp/test.$$/$id/"
       test_failed=$((test_failed + 1))
       $MKDIR -p /tmp/test.$$/$id 2>/dev/null
-      $CP /tmp/.shell.$$ /tmp/test.$$/$id/mysh.out
+      $CP /tmp/.shell.$$ /tmp/test.$$/$id/42sh.out
       $CP /tmp/.refer.$$ /tmp/test.$$/$id/tcsh.out
     else
       echo "❌"
