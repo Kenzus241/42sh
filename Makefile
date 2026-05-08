@@ -31,7 +31,8 @@ SRC = main.c	\
 	$(SRC_DIR)new_prompt.c \
 	$(SRC_DIR)bang.c	\
 	$(SRC_DIR)job_control.c \
-	$(SRC_DIR)job_builtins.c
+	$(SRC_DIR)job_builtins.c \
+	$(SRC_DIR)hangman_init.c\
 	$(HANG_DIR)hangman.c\
 	$(HANG_DIR)asterix_word_converter.c\
 	$(HANG_DIR)launch_hangman.c\

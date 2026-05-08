@@ -20,6 +20,8 @@
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <stdarg.h>
+#include <time.h>
+#include <stdbool.h>
 
 #ifndef SRC
     #define SRC
@@ -141,4 +143,6 @@ int handle_error(int ac, char **av, hangman_t *hm);
 void free_all(hangman_t *hm);
 
 int launch_hangman(hangman_t *hm);
+
+shell_t *exec_hangman(char **tab, shell_t *shell);
 #endif
