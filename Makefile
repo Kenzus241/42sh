@@ -37,6 +37,12 @@ SRC = main.c	\
 	$(HANG_DIR)asterix_word_converter.c\
 	$(HANG_DIR)launch_hangman.c\
 
+TESTS_DIR = tests/
+
+SRC_TESTS = $(TESTS_DIR)test_shell_features.c
+
+NAME_TESTS = unit_tests
+
 CC = epiclang
 
 NAME = 42sh
@@ -54,6 +60,13 @@ all : $(NAME)
 $(NAME): $(OBJ)
 	make -C lib/my
 	$(CC) $(SRC) -o $(NAME) $(CFLAGS) $(LDFLAGS) $(LDLIB)
+
+unit_tests: fclean
+	make -C lib/my
+	$(CC) -o $(NAME_TESTS) $(SRC) $(SRC_TESTS) $(CFLAGS) $(LDFLAGS) $(LDLIB) --coverage -lcriterion
+
+tests_run: unit_tests
+	./$(NAME_TESTS)
 
 clean:
 	rm -f $(OBJ)
