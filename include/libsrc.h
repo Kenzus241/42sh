@@ -14,8 +14,11 @@
 #include <string.h>
 #include <fcntl.h>
 #include "struct.h"
+#include <limits.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <stdarg.h>
 
 #ifndef SRC
@@ -115,7 +118,6 @@ void save_history(shell_t *shell);
 void load_history(shell_t *shell);
 
 history_t *add_to_history(history_t *history, char *command);
-
 char *handle_bang(char *line, shell_t *shell);
 
 shell_t *my_fg(char **tab, shell_t *shell);
@@ -129,4 +131,14 @@ void wait_foreground_process(shell_t *shell, pid_t pid);
 void add_job(shell_t *shell, pid_t pid, job_state_t state);
 
 void update_jobs(shell_t *shell);
+
+char *convert_word_in_strx(hangman_t *hm);
+
+void remove_back_slash_n(char *line);
+
+int handle_error(int ac, char **av, hangman_t *hm);
+
+void free_all(hangman_t *hm);
+
+int launch_hangman(hangman_t *hm);
 #endif

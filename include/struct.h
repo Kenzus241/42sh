@@ -84,5 +84,12 @@ typedef struct auto_comp_s {
     struct auto_comp_s *next;
 } auto_comp_t;
 
+typedef struct hangman_s {
+    char *filepath;
+    char **file_content;
+    char *word;
+    int tries;
+} hangman_t;
+
 shell_t *token_tree_cmd(char *cm, shell_t *shell);
 #endif

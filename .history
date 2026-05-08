@@ -1,0 +1,188 @@
+alias ll ls
+exit
+exit
+unalias missing
+exit
+unalias missing
+exit
+alias ll ls
+alias
+unalias ll
+alias
+exit
+alias ll ls
+alias
+exit
+alias say echo
+say hello
+exit
+alias say echo
+alias say pwd
+alias
+say
+exit
+alias ll ls
+ll
+unalias ll
+ll
+ls
+alias ll ls -l
+ll
+ls
+close
+exit
+alias ll ls
+ll
+unalias ll
+alias ll ls -l
+ll
+history
+clear
+clear
+
+ls
+alias ll ls -l -a
+ll
+alias ll ls -l -a
+ll
+alias ll ls -l -a
+ll
+ls
+alias z ls -l -a -d
+z
+unalias z
+alias z ls -l
+z
+
+clear
+alias ls --color
+ls
+ls
+alias ls --color=auto
+ls
+alias ls ls --color
+ls
+alias ls ls --color=auto
+ls
+ls
+
+alias ls ls --color
+ls
+ls
+
+ls
+alias ls ls --color
+ls
+history
+ls
+ls
+clear
+history
+valgrind history
+valgrind ls
+clear
+ls
+clear
+ls 
+history
+exit
+exit
+&
+ls
+exit
+sleep 2 &
+exit
+ls -l
+
+
+
+[
+ls
+[
+void display_frame(char *filename) {
+    FILE *fptr = fopen(filename, "r");
+    char line[1024]; // Augmente la taille si besoin
+    if (!fptr) return;
+    // \033[H : Curseur en haut à gauche
+    // \033[J : Efface TOUT du curseur jusqu'en bas de l'écran
+    printf("\033[H\033[J"); 
+    while (fgets(line, sizeof(line), fptr)) {
+        printf("%s", line);
+    }
+    fclose(fptr);
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[
+ls
+make re
+[
+[
+[
+[A
+
+echo a ; (echo in ; echo out) ; echo after
+(echo a ; echo b) > /tmp/42sh_criterion_redir_oe5D20 ; cat /tmp/42sh_criterion_redir_oe5D20
+(echo ok) && echo done
+unsetenv PAREN_ONLY ; (setenv PAREN_ONLY yes) ; env | grep PAREN_ONLY
+alias ll echo alias_ok
+ll
+setenv CRIT yes
+env | grep CRIT
+unsetenv CRIT
+env | grep CRIT
+echo hello
+echo a ; echo b
+echo hello | tr a-z A-Z
+setenv CRITERION_TEST ok
+unsetenv CRITERION_TEST
+env | grep CRITERION_TEST
+echo hello | cat | tr a-z A-Z
+echo first > /tmp/42sh_criterion_append_mgqvjB ; echo second >> /tmp/42sh_criterion_append_mgqvjB ; cat /tmp/42sh_criterion_append_mgqvjB
+alias hi echo
+hi one two
+setenv CRITERION_TEST one
+setenv CRITERION_TEST two
+env | grep CRITERION_TEST
+cd /bad_criterion_dir
+setenv CRITERION_TEST one
+setenv CRITERION_TEST two
+env | grep CRITERION_TEST
+echo first ; echo second
+echo saved > /tmp/42sh_criter
+on_redir_hA8vOR ; cat /tmp/42sh_criterion_redir_hA8vOR
+setenv CRITERION_TEST ok
+env | grep CRITERION_TEST
+echo saved > /tmp/42sh_criterion_redir_Rb2cEi ; cat /tmp/42sh_criterion_redir_Rb2cEi
+setenv CRITERION_TEST one
+setenv CRITERION_TEST two
+env | grep CRITERION_TEST
+definitely_unknown_command_42sh
+echo hello | cat | tr a-z A-Z
+echo saved > /tmp/42sh_criterion_redir_tuM1jw ; cat /tmp/42sh_criterion_redir_tuM1jw
+setenv CRITERION_TEST one
+setenv CRITERION_TEST two
+env | grep CRITERION_TEST
+echo saved > /tmp/42sh_criterion_redir_ZdoCcd ; cat /tmp/42sh_criterion_redir_ZdoCcd
+setenv CRITERION_TEST one
+setenv CRITERION_TEST two
+env | grep CRITERION_TEST
+definitely_unknown_command_42sh
+echo saved > /tmp/42sh_criterion_redir_5egt0B ; cat /tmp/42sh_criterion_redir_5egt0B
+setenv CRITERION_TEST ok
+unsetenv CRITERION_TEST
+env | grep CRITERION_TEST
+definitely_unknown_command_42sh
+echo saved > /tmp/42sh_criterion_redir_3heKyR ; cat /tmp/42sh_criterion_redir_3heKyR
+
+hangman
+hangman src/hangman/dictionnaire
+
+hangman dictionnaire
+hangman dictionnaire
+hangman dictionnaire
+hangman dip
+hangman dictionnaire
+hangman dio
+hangman dictionnaire
+hangman dictionnaire
+hangman dictionnaire
+hangman "dictionnaire
+hangman dictionnaire
