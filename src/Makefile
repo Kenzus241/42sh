@@ -25,9 +25,9 @@ SRC = set_global.c	\
 		bang.c \
 		job_control.c \
 		job_builtins.c \
-		hangman/hangman.c\
-	    hangman/asterix_word_converter.c\
-		hangman/launch_hangman.c\
+		hm/hangman.c\
+	    hm/asterix_word_converter.c\
+		hm/launch_hangman.c\
 
 OBJ =	$(SRC:.c=.o)
 

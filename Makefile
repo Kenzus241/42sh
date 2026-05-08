@@ -19,7 +19,7 @@
 
 SRC_DIR = src/
 
-HANG_DIR = $(SRC_DIR)hangman/
+HANG_DIR = $(SRC_DIR)hm/
 
 SRC = $(SRC_DIR)check_all_redirection.c   \
     $(SRC_DIR)env.c \
@@ -71,11 +71,9 @@ unit_tests:
 	make -C lib/my
 	$(CC) -o $(NAME_TESTS) $(SRC) $(SRC_TESTS) $(CFLAGS) $(LDFLAGS) $(LDLIB) --coverage -lcriterion
 
-tests_run: clean $(NAME) unit_tests
+tests_run: $(NAME) unit_tests
 	./unit_tests
-	gcovr --root . --exclude test/ --search-path src/ --search-path src/hangman/
-	gcovr --root . --exclude test/ --search-path src/ --search-path src/hangman/ --branches
-
+	gcovr --root . --exclude test/ --object-directory . --gcov-ignore-errors=no_working_dir_found --verbose
 clean:
 	rm -f *.o $(SRC_DIR)*.o $(HANG_DIR)*.o
 	find . -name "*.gcda" -delete
