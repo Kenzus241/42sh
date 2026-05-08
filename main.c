@@ -38,6 +38,14 @@ static char *clean_cm(char *command)
     return my_strncpy(new_cm, command, nb - 1);
 }
 
+static void display_prompt(shell_t *shell, char **env)
+{
+    if (isatty(0)) {
+        update_jobs(shell);
+        print_prompt(env);
+    }
+}
+
 static void check_line(char *line, shell_t *shell)
 {
     if (line == NULL)
@@ -54,14 +62,6 @@ static void check_line(char *line, shell_t *shell)
     }
     shell = token_tree_cmd(line, shell);
     shell = check_command_return(shell, line);
-}
-
-static void display_prompt(shell_t *shell, char **env)
-{
-    if (isatty(0)) {
-        update_jobs(shell);
-        print_prompt(env);
-    }
 }
 
 static void shell_loop(shell_t *shell, char *line, char **env)

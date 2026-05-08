@@ -25,7 +25,7 @@ SRC = main.c	\
 	src/utility.c \
 	src/backticks.c	\
 	src/new_prompt.c \
-	src/bang.c
+	src/bang.c	\
 	src/job_control.c \
 	src/job_builtins.c
 

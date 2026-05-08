@@ -24,7 +24,7 @@ SRC = set_global.c	\
 		history.c \
 		bang.c \
 		job_control.c \
-		job_builtins.c	\
+		job_builtins.c
 
 OBJ =	$(SRC:.c=.o)
 
