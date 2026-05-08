@@ -12,12 +12,7 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
-
-#ifndef TESTED_BINARY
-    #define TESTED_BINARY "./42sh"
-#endif
-
-#define OUTPUT_SIZE 8192
+#include "libsrc.h"
 
 static void write_command_file(int fd, char const *command)
 {
@@ -40,7 +35,6 @@ static char *read_output(char const *path)
     buffer = calloc(OUTPUT_SIZE, sizeof(char));
     if (!buffer)
         return NULL;
-
     cr_assert_not_null(stream);
     cr_assert_not_null(buffer);
     read_size = fread(buffer, sizeof(char), OUTPUT_SIZE - 1, stream);

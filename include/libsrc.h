@@ -40,6 +40,8 @@
     #define BOLD "\033[1m"
     #define BLUE "\033[1;34m"
     #define RESET "\033[0m"
+    #define TESTED_BINARY "./42sh"
+    #define OUTPUT_SIZE 8192
 
 shell_t *set_global(char **env);
 
