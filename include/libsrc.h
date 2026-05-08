@@ -116,6 +116,8 @@ void load_history(shell_t *shell);
 
 history_t *add_to_history(history_t *history, char *command);
 
+char *handle_bang(char *line, shell_t *shell);
+
 shell_t *my_fg(char **tab, shell_t *shell);
 
 shell_t *my_bg(char **tab, shell_t *shell);

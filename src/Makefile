@@ -21,9 +21,10 @@ SRC = set_global.c	\
 		error_printf.c	\
 		auto_comp.c	\
 		get_tab_cmd.c	\
-		history.c	\
+		history.c \
+		bang.c \
 		job_control.c \
-		job_builtins.c	\
+		job_builtins.c
 
 OBJ =	$(SRC:.c=.o)
 

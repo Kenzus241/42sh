@@ -38,24 +38,30 @@ static char *clean_cm(char *command)
     return my_strncpy(new_cm, command, nb - 1);
 }
 
-static void check_line(char *line, shell_t *shell)
-{
-    if (line != NULL) {
-        line = clean_cm(line);
-        if (no_command(line) == 1) {
-            shell->history = add_to_history(shell->history, line);
-        }
-        shell = token_tree_cmd(line, shell);
-        shell = check_command_return(shell, line);
-    }
-}
-
 static void display_prompt(shell_t *shell, char **env)
 {
     if (isatty(0)) {
         update_jobs(shell);
         print_prompt(env);
     }
+}
+
+static void check_line(char *line, shell_t *shell)
+{
+    if (line == NULL)
+        return;
+    line = clean_cm(line);
+    line = handle_bang(line, shell);
+    if (line == NULL) {
+        shell->return_value = 1;
+        display_prompt(shell, shell->env);
+        return;
+    }
+    if (no_command(line) == 1) {
+        shell->history = add_to_history(shell->history, line);
+    }
+    shell = token_tree_cmd(line, shell);
+    shell = check_command_return(shell, line);
 }
 
 static void shell_loop(shell_t *shell, char *line, char **env)
