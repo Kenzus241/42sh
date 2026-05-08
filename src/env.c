@@ -93,6 +93,7 @@ static int check_format(char *env, shell_t **shell)
         return 1;
     }
     (*shell)->return_value = check_all_str(env);
+    return (*shell)->return_value;
 }
 
 shell_t *set_env(char **tab, shell_t *shell)

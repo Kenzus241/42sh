@@ -29,6 +29,9 @@ SRC = main.c	\
 	$(SRC_DIR)utility.c \
 	$(SRC_DIR)backticks.c	\
 	$(SRC_DIR)new_prompt.c \
+	$(SRC_DIR)bang.c	\
+	$(SRC_DIR)job_control.c \
+	$(SRC_DIR)job_builtins.c
 	$(HANG_DIR)hangman.c\
 	$(HANG_DIR)asterix_word_converter.c\
 	$(HANG_DIR)launch_hangman.c\
