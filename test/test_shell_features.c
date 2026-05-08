@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2026
-** 42sh
+** G-PSU-200-LIL-2-1-42sh-6
 ** File description:
-** Criterion tests for implemented shell features
+** test_shell_features
 */
 
 #include <criterion/criterion.h>
@@ -12,7 +12,7 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include "libsrc.h"
+#include "test.h"
 
 static void write_command_file(int fd, char const *command)
 {
@@ -27,44 +27,49 @@ static void write_command_file(int fd, char const *command)
 static char *read_output(char const *path)
 {
     size_t read_size = 0;
-    char *buffer = {0};
+    char *buffer = NULL;
     FILE *stream = fopen(path, "r");
 
     if (!stream)
         return NULL;
     buffer = calloc(OUTPUT_SIZE, sizeof(char));
-    if (!buffer)
+    if (!buffer) {
+        fclose(stream);
         return NULL;
-    cr_assert_not_null(stream);
-    cr_assert_not_null(buffer);
+    }
     read_size = fread(buffer, sizeof(char), OUTPUT_SIZE - 1, stream);
     buffer[read_size] = '\0';
     fclose(stream);
     return buffer;
 }
 
+static int execute_shell_system(char const *input, char const *output)
+{
+    char run_command[512];
+
+    snprintf(run_command, sizeof(run_command),
+        "timeout 3 %s < %s > %s 2>&1", TESTED_BINARY, input, output);
+    return system(run_command);
+}
+
 static char *run_shell(char const *command, int *exit_code)
 {
-    char input[] = "/tmp/42sh_criterion_in_XXXXXX";
-    char output[] = "/tmp/42sh_criterion_out_XXXXXX";
-    char run_command[512];
-    int input_fd = mkstemp(input);
-    int output_fd = mkstemp(output);
+    char in[] = "/tmp/42sh_criterion_in_XXXXXX";
+    char out[] = "/tmp/42sh_criterion_out_XXXXXX";
+    int input_fd = mkstemp(in);
+    int output_fd = mkstemp(out);
     int status = 0;
     char *result = NULL;
 
-    cr_assert(input_fd != -1);
-    cr_assert(output_fd != -1);
+    cr_assert(input_fd != -1 && output_fd != -1);
     close(output_fd);
     write_command_file(input_fd, command);
-    snprintf(run_command, sizeof(run_command),
-        "timeout 3 %s < %s > %s 2>&1", TESTED_BINARY, input, output);
-    status = system(run_command);
-    result = read_output(output);
+    status = execute_shell_system(in, out);
+    result = read_output(out);
     if (exit_code != NULL)
         *exit_code = WIFEXITED(status) ? WEXITSTATUS(status) : status;
-    unlink(input);
-    unlink(output);
+    unlink(in);
+    unlink(out);
     return result;
 }
 
