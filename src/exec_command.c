@@ -8,6 +8,7 @@
 #include "my.h"
 #include "struct.h"
 #include "libsrc.h"
+#include <time.h>
 
 int no_command(char *command)
 {
@@ -43,6 +44,9 @@ static hangman_t *init_hangman_struct(void)
     if (!hm)
         return NULL;
     hm->tries = 10;
+    hm->filepath = NULL;
+    hm->file_content = NULL;
+    hm->word = NULL;
     return hm;
 }
 
@@ -58,10 +62,25 @@ static int validate_hangman_args(char **tab, shell_t *shell)
     return ac;
 }
 
+static void seed_random(void)
+{
+    struct timespec ts;
+
+    if (clock_gettime(CLOCK_REALTIME, &ts) == 0)
+        srandom((unsigned)(ts.tv_nsec ^ ts.tv_sec ^ getpid()));
+    else
+        srandom((unsigned)(time(NULL) ^ getpid()));
+}
+
 static int run_hangman_game(hangman_t *hm, char **av)
 {
+    int len = get_len_tab(hm->file_content);
+
+    if (len <= 0)
+        return 84;
     hm->filepath = av[1];
-    hm->word = hm->file_content[(random() % 3) - 1];
+    seed_random();
+    hm->word = hm->file_content[random() % len];
     return launch_hangman(hm);
 }
 
