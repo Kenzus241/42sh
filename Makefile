@@ -25,6 +25,7 @@ SRC = main.c	\
 	src/utility.c \
 	src/backticks.c	\
 	src/new_prompt.c \
+	src/bang.c
 
 CC = epiclang
 

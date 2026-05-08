@@ -7,5 +7,9 @@
 
 int my_getnbr(char const *str)
 {
-    return 0;
+    int nb = 0;
+
+    for (int i = 0; str[i] >= '0' && str[i] <= '9'; i++)
+        nb = nb * 10 + (str[i] - '0');
+    return nb;
 }

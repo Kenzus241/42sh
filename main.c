@@ -35,19 +35,27 @@ static char *clean_cm(char *command)
     int nb = my_strlen(command);
     char *new_cm = malloc(nb);
 
-    return my_strncpy(new_cm, command, nb - 1);
+    my_strncpy(new_cm, command, nb - 1);
+    new_cm[nb - 1] = '\0';
+    return new_cm;
 }
 
 static void check_line(char *line, char **env, shell_t *shell)
 {
-    if (line != NULL) {
-        line = clean_cm(line);
-        if (no_command(line) == 1) {
-            shell->history = add_to_history(shell->history, line);
-        }
-        shell = token_tree_cmd(line, shell);
-        shell = check_command_return(shell, line, env);
+    if (line == NULL)
+        return;
+    line = clean_cm(line);
+    line = handle_bang(line, shell);
+    if (line == NULL) {
+        shell->return_value = 1;
+        if (isatty(0))
+            print_prompt(env);
+        return;
     }
+    if (no_command(line) == 1)
+        shell->history = add_to_history(shell->history, line);
+    shell = token_tree_cmd(line, shell);
+    shell = check_command_return(shell, line, env);
 }
 
 static void shell_loop(shell_t *shell, char *line, char **env)
