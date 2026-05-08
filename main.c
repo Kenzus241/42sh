@@ -89,10 +89,8 @@ int main(int ac, UNUSED char **av, char **env)
 
     if (ac > 1)
         return 84;
-    if (isatty(0)) {
-        // play_animation(3, 3);
+    if (isatty(0))
         print_prompt(env);
-    }
     load_history(shell);
     exit = my_sh(shell, env);
     return exit;
