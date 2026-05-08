@@ -61,8 +61,10 @@ shell_t *set_global(char **env)
     shell->std_in_out[0] = dup(STDOUT_FILENO);
     shell->std_in_out[1] = dup(STDIN_FILENO);
     shell->line = init_line();
+    shell->save = malloc(sizeof(struct termios));
+    shell->terminal = malloc(sizeof(struct termios));
     tcgetattr(STDIN_FILENO, shell->save);
-    tcsetattr(STDIN_FILENO, TCSAFLUSH, shell->terminal);
+    *shell->terminal = *shell->save;
     shell->history = NULL;
     return shell;
 }

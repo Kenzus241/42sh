@@ -22,6 +22,11 @@ SRC = main.c	\
 	src/history.c \
 	src/utility.c \
 	src/new_prompt.c \
+	src/init_env.c	\
+	src/draw_line.c	\
+	src/handle_arrow_key.c	\
+	src/handle_keyboard.c	\
+	src/get_clipboard.c	\
 
 CC = epiclang
 

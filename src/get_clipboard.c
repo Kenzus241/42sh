@@ -11,17 +11,17 @@
 #include <stddef.h>
 #include <dirent.h>
 
-line_edit_t *add_char_to_list(char c, line_edit_t *list)
+line_edit_t *insert_char_to_list(char c, line_edit_t *list)
 {
     line_edit_t *new_node = malloc(sizeof(line_edit_t));
-    line_edit_t *tmp = list;
     line_edit_t *nex = list->next;
 
     if (!new_node)
         return list;
-    new_node->c = c;
     new_node->c = (unsigned char)c;
     new_node->next = nex;
+    if (nex)
+        nex->previous = new_node;
     list->next = new_node;
     new_node->previous = list;
     return new_node;
@@ -39,67 +39,82 @@ int get_len_chain(line_edit_t *list)
     return len;
 }
 
-static char *construct_line(line_edit_t *head)
+static char *construct_line(line_edit_t *head, line_edit_t *list)
 {
-    line_edit_t *tmp = 0;
+    line_edit_t *tmp = head->next;
     char *line = 0;
+    int i = 0;
 
-    if (!head)
+    if (!head || !list)
         return NULL;
-    tmp = head->next;
-    line = malloc(get_len_chain(tmp));
-    for (int i = 0; tmp; i++) {
+    line = malloc(get_len_chain(head) + 1);
+    if (!line)
+        return NULL;
+    while (tmp) {
         line[i] = tmp->c;
         tmp = tmp->next;
+        i++;
     }
+    line[i] = '\0';
     return line;
 }
 
 static void print_current_dir(void)
 {
-    DIR *dir = opendir(CURRENT_DIR);
+    DIR *dir = opendir(".");
     struct dirent *d = 0;
 
     if (!dir)
         return;
     d = readdir(dir);
     while (d) {
-        printf("%s\n", d->d_name);
+        mini_printf("%s\n", d->d_name);
         d = readdir(dir);
     }
     closedir(dir);
 }
 
-static line_edit_t *transform_word(line_edit_t *list, char *word)
+static line_edit_t *transform_word(line_edit_t *current, char *word)
 {
-    line_edit_t *rm = list;
+    line_edit_t *start = current;
+    line_edit_t *end = current;
 
-    while (list->previous != NULL) {
-        if (list->c == ' ')
+    while (start->previous && start->ascii != -1) {
+        if (start->ascii == ' ')
             break;
-        list = list->previous;
-        free(rm);
-        rm = list;
+        start = start->previous;
     }
-    list->next = NULL;
-    for (int i = 0; word[i]; i++)
-        list = add_char_to_list(word[i], list);
-    return list;
+    while (end->next) {
+        if (end->ascii == ' ')
+            break;
+        end = end->next;
+    }
+    current = remove_border(start, end);
+    for (int i = 0; word[i] != '\0'; i++)
+        current = insert_char_to_list(word[i], current);
+    return current;
 }
 
-line_edit_t *key_tabluation(line_edit_t *list, shell_t *shell, line_edit_t *current)
+line_edit_t *key_tabluation(line_edit_t *list, shell_t *shell,
+    line_edit_t *current)
 {
     char *line = 0;
 
-    if (list->ascii == -1)
+    if (!list)
+        return 0;
+    if (current->ascii == -1 && !current->next) {
         print_current_dir();
-    line = construct_line(list);
+        return current;
+    }
+    line = construct_line(list, current);
     shell = auto_comp(line, shell);
     if (shell->auto_comp != 0) {
+        current = transform_word(current, shell->auto_comp);
         for (int i = 0; shell->auto_comp[i] != '\0'; i++)
-            current = add_char_to_list(shell->auto_comp[i], current);
+            current = insert_char_to_list(shell->auto_comp[i], current);
     }
     free(line);
+    return current;
 }
 
 static line_edit_t *handle_special_char(char c, line_edit_t *list,
@@ -126,10 +141,10 @@ char *get_line_from_list(char c, shell_t **shell)
 
     while (head->previous != NULL)
         head = head->previous;
-    if (c >= 32)
-        list = add_char_to_list(c, list);
+    if (c >= 32 && c != 127)
+        list = insert_char_to_list(c, list);
     else
-        list = handle_special_char(c, list, shell, head);
+        list = handle_special_char(c, head, list, *shell);
     (*shell)->line = list;
-    return construct_line(list);
+    return construct_line(head, list);
 }

@@ -22,6 +22,14 @@ typedef struct env {
     char *env;
     struct env *next;
 }env_t;
+
+typedef struct line_edit_s {
+    char c;
+    int ascii;
+    struct line_edit_s *next;
+    struct line_edit_s *previous;
+} line_edit_t;
+
 typedef struct history_s {
     int id;
     char *time_str;
@@ -40,9 +48,18 @@ typedef struct shell {
     int std_in_out[2];
     char ***all_command;
     char **list_sep;
+    char *auto_comp;
+    line_edit_t *line;
+    struct termios *save;
+    struct termios *terminal;
     pid_t pid;
     history_t *history;
 }shell_t;
+
+typedef struct keyboard_s {
+    int ascii_code;
+    line_edit_t *(*exec_keys)(char c, line_edit_t *current_node);
+} keyboard_t;
 
 typedef struct command_s {
     char *cmd;

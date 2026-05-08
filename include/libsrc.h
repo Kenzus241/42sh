@@ -17,6 +17,7 @@
 #include <signal.h>
 #include <sys/types.h>
 #include <stdarg.h>
+#include <termios.h>
 
 #ifndef SRC
     #define SRC
@@ -35,6 +36,8 @@
     #define BOLD "\033[1m"
     #define BLUE "\033[1;34m"
     #define RESET "\033[0m"
+    #define CURSOR_LEFT "\033[D"
+    #define CURSOR_RIGHT "\033[C"
 
 shell_t *set_global(char **env);
 
@@ -89,6 +92,32 @@ void print_prompt(char **env_copy);
 char *get_env_value(char **env, char *arg);
 
 void print_exit(void);
+
+line_edit_t *insert_char_to_list(char c, line_edit_t *list);
+
+line_edit_t *remove_border(line_edit_t *start, line_edit_t *end);
+
+line_edit_t *empty_line(line_edit_t *current);
+
+void print_line_ter(line_edit_t *head, line_edit_t *current);
+
+char *get_line_from_list(char c, shell_t **shell);
+
+env_t *set_chain_env(char **env);
+
+char *get_line_from_list(char c, shell_t **shell);
+
+line_edit_t *key_backspace(char c UNUSED, line_edit_t *list);
+
+line_edit_t *key_enter(char c UNUSED, line_edit_t *list);
+
+line_edit_t *key_eof(char c UNUSED, line_edit_t *list);
+
+line_edit_t *key_start_end(char c UNUSED, line_edit_t *list);
+
+line_edit_t *key_delete_side(char c, line_edit_t *list);
+
+line_edit_t *key_cancel(char c UNUSED, line_edit_t *list);
 
 void handler(int num UNUSED);
 

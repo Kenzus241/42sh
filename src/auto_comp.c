@@ -142,7 +142,7 @@ shell_t *auto_comp(char *line, shell_t *shell)
     if (file_tab->next != NULL) {
         while (file_tab != 0) {
             shell->auto_comp = 0;
-            printf("%s\n", file_tab->cmd);
+            mini_printf("%s\n", file_tab->cmd);
             file_tab = file_tab->next;
         }
     } else

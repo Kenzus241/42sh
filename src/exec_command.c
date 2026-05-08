@@ -13,6 +13,8 @@ int no_command(char *command)
 {
     int v = 0;
 
+    if (!command)
+        return 0;
     for (int i = 0; command[i] != '\0'; i++) {
         if (command[i] == ' ')
             v++;
