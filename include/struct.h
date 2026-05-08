@@ -13,6 +13,7 @@
 #include <sys/wait.h>
 #include <string.h>
 #include <fcntl.h>
+#include <fcntl.h>
 
 #ifndef STRUCT
     #define STRUCT
@@ -36,6 +37,19 @@ typedef struct history_s {
     struct history_s *next;
     struct history_s *prev;
 } history_t;
+typedef enum job_state_e {
+    RUNNING,
+    STOPPED,
+    DONE
+} job_state_t;
+
+typedef struct job_s {
+    pid_t pid;
+    pid_t pgid;
+    int id;
+    job_state_t state;
+    struct job_s *next;
+} job_t;
 typedef struct shell {
     env_t *env_lc;
     alias_t *alias_list;
@@ -51,6 +65,7 @@ typedef struct shell {
 
     pid_t pid;
     history_t *history;
+    job_t *jobs;
 }shell_t;
 
 typedef struct command_s {

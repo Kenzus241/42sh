@@ -23,6 +23,8 @@ SRC = set_global.c	\
 		get_tab_cmd.c	\
 		history.c \
 		bang.c \
+		job_control.c \
+		job_builtins.c	\
 
 OBJ =	$(SRC:.c=.o)
 

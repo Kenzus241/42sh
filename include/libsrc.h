@@ -118,4 +118,15 @@ history_t *add_to_history(history_t *history, char *command);
 
 char *handle_bang(char *line, shell_t *shell);
 
+shell_t *my_fg(char **tab, shell_t *shell);
+
+shell_t *my_bg(char **tab, shell_t *shell);
+
+int exec_background(char *token, shell_t **shell);
+
+void wait_foreground_process(shell_t *shell, pid_t pid);
+
+void add_job(shell_t *shell, pid_t pid, job_state_t state);
+
+void update_jobs(shell_t *shell);
 #endif

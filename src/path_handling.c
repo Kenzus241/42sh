@@ -23,17 +23,20 @@ static int get_valid_status(void)
 
 static int my_exec_command(char *pathcm, char **tab, shell_t *shell)
 {
-    int status = 0;
-    int new_status = 0;
     pid_t pid = fork();
 
     if (pid == 0) {
-        status = execve(pathcm, tab, shell->env);
+        setpgid(0, 0);
+        signal(SIGTSTP, SIG_DFL);
+        signal(SIGINT, SIG_DFL);
+        signal(SIGTTIN, SIG_DFL);
+        signal(SIGTTOU, SIG_DFL);
+        execve(pathcm, tab, shell->env);
         exit(get_valid_status());
     } else {
-        waitpid(pid, &status, 0);
-        new_status = WEXITSTATUS(status);
-        return new_status;
+        setpgid(pid, pid);
+        wait_foreground_process(shell, pid);
+        return shell->return_value;
     }
 }
 
