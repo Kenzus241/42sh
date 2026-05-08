@@ -16,6 +16,16 @@
 #include "../include/struct.h"
 #include "../include/my.h"
 
+void add_job(shell_t *shell, pid_t pid, job_state_t state);
+void remove_job(shell_t *shell, pid_t pid);
+void update_jobs(shell_t *shell);
+
+int mini_printf(const char *format, ...)
+{
+    (void)format;
+    return 0;
+}
+
 static void write_command_file(int fd, char const *command)
 {
     int len = strlen(command);
@@ -167,16 +177,6 @@ Test(errors, unknown_command_reports_error)
         "definitely_unknown_command_42sh: Command not found.\n");
     cr_assert_eq(exit_code, 1);
     free(output);
-}
-
-void add_job(shell_t *shell, pid_t pid, job_state_t state);
-void remove_job(shell_t *shell, pid_t pid);
-void update_jobs(shell_t *shell);
-
-int mini_printf(const char *format, ...)
-{
-    (void)format;
-    return 0;
 }
 
 Test(job_list, add_first_job)

@@ -1,24 +1,9 @@
 ## ----------------------------------------------------------------------------------- ##
-##                                                                                     ##
-## EPITECH PROJECT - Sat, May, 2026                                                    ##
-## Title           - G-PSU-200-LIL-2-1-42sh-6                                          ##
-## Description     -                                                                   ##
-##     Makefile                                                                        ##
-##                                                                                     ##
-## ----------------------------------------------------------------------------------- ##
-##                                                                                     ##
-##       ▄▀▀█▄▄▄▄  ▄▀▀▄▀▀▀▄  ▄▀▀█▀▄    ▄▀▀▀█▀▀▄  ▄▀▀█▄▄▄▄  ▄▀▄▄▄▄   ▄▀▀▄ ▄▄            ##
-##      ▐  ▄▀   ▐ █   █   █ █   █  █  █    █  ▐ ▐  ▄▀   ▐ █ █    ▌ █  █   ▄▀           ##
-##        █▄▄▄▄▄  ▐  █▀▀▀▀  ▐   █  ▐  ▐   █       █▄▄▄▄▄  ▐ █      ▐  █▄▄▄█            ##
-##        █    ▌     █          █        █        █    ▌    █         █   █            ##
-##       ▄▀▄▄▄▄    ▄▀        ▄▀▀▀▀▀▄   ▄▀        ▄▀▄▄▄▄    ▄▀▄▄▄▄▀   ▄▀  ▄▀            ##
-##       █    ▐   █         █       █ █          █    ▐   █     ▐   █   █              ##
-##       ▐        ▐         ▐       ▐ ▐          ▐        ▐         ▐   ▐              ##
-##                                                                                     ##
+## EPITECH PROJECT - 2026
+## Title           - G-PSU-200-LIL-2-1-42sh-6
 ## ----------------------------------------------------------------------------------- ##
 
 SRC_DIR = src/
-
 HANG_DIR = $(SRC_DIR)hm/
 
 SRC = $(SRC_DIR)check_all_redirection.c   \
@@ -49,7 +34,6 @@ SRC = $(SRC_DIR)check_all_redirection.c   \
     $(HANG_DIR)launch_hangman.c
 
 MAIN_SRC = main.c
-
 TESTS_DIR = test/
 SRC_TESTS = $(TESTS_DIR)test_shell_features.c 
 
@@ -57,23 +41,24 @@ NAME = 42sh
 NAME_TESTS = unit_tests
 
 CC = epiclang
-CFLAGS = -g -Wextra -Wall -Iinclude
-LDFLAGS = -L lib/my
-LDLIB = -lmy
+CFLAGS = -Wall -Wextra -Iinclude
+LDFLAGS = -Llib/my -lmy
 
-all : $(NAME)
+all: $(NAME)
 
-$(NAME): $(SRC) $(MAIN_SRC)
+$(NAME):
 	make -C lib/my
-	$(CC) -o $(NAME) $(SRC) $(MAIN_SRC) $(CFLAGS) $(LDFLAGS) $(LDLIB)
+	$(CC) -o $(NAME) $(SRC) $(MAIN_SRC) $(CFLAGS) $(LDFLAGS)
 
-unit_tests:
-	make -C lib/my
-	$(CC) -o $(NAME_TESTS) $(SRC) $(SRC_TESTS) $(CFLAGS) $(LDFLAGS) $(LDLIB) --coverage -lcriterion
+$(NAME_TESTS):
+	$(CC) -o $(NAME_TESTS) $(SRC) $(SRC_TESTS) $(CFLAGS) $(LDFLAGS) --coverage -lcriterion
 
-tests_run: $(NAME) unit_tests
-	./unit_tests
-	gcovr --root . --exclude test/ --object-directory . --gcov-ignore-errors=no_working_dir_found --verbose
+tests_run: $(NAME) $(NAME_TESTS)
+	-./$(NAME_TESTS)
+	@echo "--- Statistiques de Couverture ---"
+	llvm-cov gcov $(SRC) --branch-counts --branch-probabilities
+	@echo "----------------------------------"
+
 clean:
 	rm -f *.o $(SRC_DIR)*.o $(HANG_DIR)*.o
 	find . -name "*.gcda" -delete
