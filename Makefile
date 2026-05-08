@@ -67,14 +67,14 @@ $(NAME): $(SRC) $(MAIN_SRC)
 	make -C lib/my
 	$(CC) -o $(NAME) $(SRC) $(MAIN_SRC) $(CFLAGS) $(LDFLAGS) $(LDLIB)
 
-unit_tests: fclean
+unit_tests:
 	make -C lib/my
 	$(CC) -o $(NAME_TESTS) $(SRC) $(SRC_TESTS) $(CFLAGS) $(LDFLAGS) $(LDLIB) --coverage -lcriterion
 
-tests_run: unit_tests
-	./$(NAME_TESTS)
-	gcovr --exclude $(TESTS_DIR)
-	gcovr --exclude $(TESTS_DIR) --branches
+tests_run: clean $(NAME) unit_tests
+	./unit_tests
+	gcovr --root . --exclude test/ --search-path src/ --search-path src/hangman/
+	gcovr --root . --exclude test/ --search-path src/ --search-path src/hangman/ --branches
 
 clean:
 	rm -f *.o $(SRC_DIR)*.o $(HANG_DIR)*.o
